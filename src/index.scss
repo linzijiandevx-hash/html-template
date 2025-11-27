@@ -1,2 +1,227 @@
 @import 'reset-css';
 @import "bootstrap/scss/bootstrap";
+
+
+:root {
+  --bg: #ffffff;
+  --text-primary: #1f2328;
+  --text-secondary: #4e5969;
+  --border: #d0d7de;
+  --accent: #0d6efd;
+  --code-bg: #f6f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f13;
+    --text-primary: #ffffff;
+    --text-secondary: #c7cdd6;
+    --border: #2a2f36;
+    --accent: #3ea6ff;
+    --code-bg: #0d1117;
+  }
+}
+
+body[data-theme="dark"] {
+  --bg: #0b0f13;
+  --text-primary: #ffffff;
+  --text-secondary: #c7cdd6;
+  --border: #2a2f36;
+  --accent: #3ea6ff;
+  --code-bg: #0d1117;
+}
+
+/* 仅自动的浅/深主题变量，移除自定义方案 */
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+.main {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+label.form-label {
+  color: var(--text-secondary);
+}
+
+select.form-select {
+  border-color: var(--border);
+  color: var(--text-primary);
+  background-color: var(--bg);
+}
+
+button#queryFieldInfo {
+  border-radius: 4px;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+a {
+  color: var(--accent);
+}
+
+.nav-tabs .nav-link {
+  color: var(--text-secondary);
+}
+.nav-tabs .nav-link.active {
+  color: var(--text-primary);
+  border-color: var(--border) var(--border) transparent;
+}
+
+.form-control {
+  border-color: var(--border);
+  color: var(--text-primary);
+  background-color: var(--bg);
+}
+
+.alert {
+  color: var(--text-primary);
+}
+
+#fieldMetaOutput {
+  background-color: var(--code-bg) !important;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+#fieldMetaOutput pre code.hljs {
+  background-color: var(--code-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+body[data-theme="dark"] #fieldMetaOutput pre code.hljs .hljs-string {
+  color: #79c0ff !important;
+}
+body[data-theme="dark"] #fieldMetaOutput pre code.hljs .hljs-attr {
+  color: var(--text-primary) !important;
+}
+
+.nav-tabs .nav-link {
+  background-color: var(--bg);
+  border-color: var(--border);
+}
+.nav-tabs .nav-link.active {
+  background-color: var(--bg);
+  border-color: var(--border) var(--border) transparent;
+}
+
+#noticeContainer .alert {
+  margin: 0;
+}
+
+/* noticeContainer 基础样式 */
+#noticeContainer {
+  margin-bottom: 1rem;
+}
+
+#noticeContainer .alert {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+/* noticeContainer 深色模式样式 */
+body[data-theme="dark"] #noticeContainer .alert {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  color: var(--text-primary);
+}
+
+body[data-theme="dark"] #noticeContainer .alert-success {
+  background-color: #1a4d1a;
+  border-color: #2d7d2d;
+  color: #d4edda;
+  box-shadow: 0 2px 8px rgba(45, 125, 45, 0.3);
+}
+
+body[data-theme="dark"] #noticeContainer .alert-warning {
+  background-color: #4d4d1a;
+  border-color: #7d7d2d;
+  color: #fff3cd;
+  box-shadow: 0 2px 8px rgba(125, 125, 45, 0.3);
+}
+
+body[data-theme="dark"] #noticeContainer .alert-danger {
+  background-color: #4d1a1a;
+  border-color: #7d2d2d;
+  color: #f8d7da;
+  box-shadow: 0 2px 8px rgba(125, 45, 45, 0.3);
+}
+
+/* 浅色模式下的优化 */
+body[data-theme="light"] #noticeContainer .alert {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+body[data-theme="light"] #noticeContainer .alert-success {
+  box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2);
+}
+
+body[data-theme="light"] #noticeContainer .alert-warning {
+  box-shadow: 0 2px 4px rgba(255, 193, 7, 0.2);
+}
+
+body[data-theme="light"] #noticeContainer .alert-danger {
+  box-shadow: 0 2px 4px rgba(220, 53, 69, 0.2);
+}
+
+/* 深色模式下的提示样式优化 */
+body[data-theme="dark"] .alert-success {
+  background-color: #1a4d1a;
+  border-color: #2d7d2d;
+  color: #d4edda;
+}
+
+body[data-theme="dark"] .alert-warning {
+  background-color: #4d4d1a;
+  border-color: #7d7d2d;
+  color: #fff3cd;
+}
+
+body[data-theme="dark"] .alert-danger {
+  background-color: #4d1a1a;
+  border-color: #7d2d2d;
+  color: #f8d7da;
+}
+
+body[data-theme="dark"] .alert-info {
+  background-color: #1a3d4d;
+  border-color: #2d5d7d;
+  color: #d1ecf1;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) .alert-success {
+    background-color: #1a4d1a;
+    border-color: #2d7d2d;
+    color: #d4edda;
+  }
+  
+  body:not([data-theme="light"]) .alert-warning {
+    background-color: #4d4d1a;
+    border-color: #7d7d2d;
+    color: #fff3cd;
+  }
+  
+  body:not([data-theme="light"]) .alert-danger {
+    background-color: #4d1a1a;
+    border-color: #7d2d2d;
+    color: #f8d7da;
+  }
+  
+  body:not([data-theme="light"]) .alert-info {
+    background-color: #1a3d4d;
+    border-color: #2d5d7d;
+    color: #d1ecf1;
+  }
+}

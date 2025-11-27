@@ -6,50 +6,68 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Base Extensions</title>
-  <script type="module" crossorigin src="./assets/index.213a62d1.js"></script>
-  <link rel="stylesheet" href="./assets/index.46930d02.css">
+  <script type="module" crossorigin src="./assets/index.f80be60b.js"></script>
+  <link rel="stylesheet" href="./assets/index.c4973d07.css">
 </head>
 
 <body>
   <main class="main p-3 pt-4">
-    <h4 class="mb-3">Edit <code class="code">src/index.ts</code> and save to reload</h3>
+    <div class="mb-3">
+      <ul class="nav nav-tabs" id="mainTabs">
+        <li class="nav-item"><button class="nav-link active" data-tab="features">功能</button></li>
+        <li class="nav-item"><button class="nav-link" data-tab="guide">开发指南</button></li>
+      </ul>
+    </div>
+
+    <section id="tab-features">
       <form>
         <div class="mb-3">
-          <label class="form-label">Development guide</label>
-          <div>
-            <a href="https://lark-technologies.larksuite.com/docx/HvCbdSzXNowzMmxWgXsuB2Ngs7d" target="_blank"
-              rel="noopener noreferrer">
-              Base Extensions Guide
-            </a>
-            、
-            <a href="https://bytedance.feishu.cn/docx/HazFdSHH9ofRGKx8424cwzLlnZc" target="_blank"
-              rel="noopener noreferrer">
-              多维表格插件开发指南
-            </a>
-          </div>
-        </div>
-        <div class="mb-3">
-          <label class="form-label">API</label>
-          <div>
-            <a href="https://lark-technologies.larksuite.com/docx/Y6IcdywRXoTYSOxKwWvuLK09sFe" target="_blank"
-              rel="noopener noreferrer">
-              Base Extensions Front-end API
-            </a>
-            、
-            <a href="https://bytedance.feishu.cn/docx/HjCEd1sPzoVnxIxF3LrcKnepnUf" target="_blank"
-              rel="noopener noreferrer">
-              多维表格插件API
-            </a>
-          </div>
-        </div>
-        <div class="mb-3">
-          <label for="tableSelect" class="form-label">Select Table</label>
+          <label for="tableSelect" class="form-label">选择数据表</label>
           <select id='tableSelect' class="form-select"></select>
         </div>
-        <button class='btn btn-outline-primary' type="button" id="addRecord">
-          Add Record
-        </button>
+        <div class="mb-3">
+          <label for="fieldSelect" class="form-label">选择字段</label>
+          <select id='fieldSelect' class="form-select"></select>
+        </div>
+        <div class="mb-3">
+          <div id="noticeContainer"></div>
+        </div>
+        <div class="mb-3 d-flex gap-2">
+          <button class='btn btn-primary d-inline-flex align-items-center gap-2' type="button" id="queryFieldInfo">
+            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+            <span>查询字段信息</span>
+          </button>
+          <button class='btn btn-outline-secondary d-inline-flex align-items-center gap-2' type="button" id="copyText" title="复制文本框内容">
+            <span class="d-none" role="status" aria-hidden="true">📋</span>
+            <span>复制</span>
+          </button>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">字段信息输出</label>
+          <pre id="fieldMetaOutput" class="p-3 border rounded" style="white-space: pre-wrap"></pre>
+        </div>
       </form>
+    </section>
+
+    <section id="tab-guide" class="d-none">
+      <h4 class="mb-3">编辑 <code class="code">src/index.ts</code> 并保存以重新加载</h4>
+      <div class="mb-3">
+        <label class="form-label">开发指南</label>
+        <div>
+          <a href="https://lark-technologies.larksuite.com/docx/HvCbdSzXNowzMmxWgXsuB2Ngs7d" target="_blank" rel="noopener noreferrer">Base Extensions Guide</a>
+          、
+          <a href="https://bytedance.feishu.cn/docx/HazFdSHH9ofRGKx8424cwzLlnZc" target="_blank" rel="noopener noreferrer">多维表格插件开发指南</a>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">API 文档</label>
+        <div>
+          <a href="https://lark-technologies.larksuite.com/docx/Y6IcdywRXoTYSOxKwWvuLK09sFe" target="_blank" rel="noopener noreferrer">Base Extensions Front-end API</a>
+          、
+          <a href="https://bytedance.feishu.cn/docx/HjCEd1sPzoVnxIxF3LrcKnepnUf" target="_blank" rel="noopener noreferrer">多维表格插件API</a>
+        </div>
+      </div>
+    </section>
   </main>
   
 </body>

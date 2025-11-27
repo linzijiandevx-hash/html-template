@@ -82,3 +82,21 @@ For example, configure internationalization for the placeholder attribute of inp
 <input data-i18n="[placeholder]title"/>
 
 ```
+
+```json
+{
+  "id": "fldx06z292",
+  "type": 1,
+  "name": "文本",
+  "property": null,
+  "isPrimary": true,
+  "description": {
+    "disableSyncToFormDesc": false,
+    "content": null
+  },
+  "exInfo": {
+    "formData": {},
+    "isDebug": false
+  }
+}
+```
